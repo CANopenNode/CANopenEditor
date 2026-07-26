@@ -26,10 +26,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
-<<<<<<< HEAD
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-=======
->>>>>>> 9eb31e317df2a5d5e3b9eceaceb0f070d8f332e4
 
 namespace ODEditor
 {
@@ -1376,7 +1373,7 @@ namespace ODEditor
                 Rectangle tabRect = tabControl.GetTabRect(i);
                 if (tabRect.Contains(mousePosition))
                 {
-                    ToolTip toolTip = new ToolTip();
+                    System.Windows.Forms.ToolTip toolTip = new System.Windows.Forms.ToolTip();
                     // Set up the delays for the ToolTip.
 
                     toolTip.AutoPopDelay = 5000;
