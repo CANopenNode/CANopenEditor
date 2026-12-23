@@ -65,7 +65,7 @@
       <TextBlock Text="Target:" />
       <ComboBox x:Name="InsertObjects_target" ItemsSource="{Binding Network}" SelectedItem="{Binding SelectedDevice}" MaxDropDownHeight="100"  />
       <TextBlock Text="Index Offset (single or space separated list for multiple insert)" />
-	  <TextBox x:Name="InsertObjects_Offsets" Watermark="1 100 500" Text="0" TextChanged="OnOffsetTextChanged"/>
+	  <TextBox x:Name="InsertObjects_Offsets" PlaceholderText ="1 100 500" Text="0" TextChanged="OnOffsetTextChanged"/>
 
       <ScrollViewer>
         <DataGrid Margin="20" ItemsSource="{Binding MergeStatus}"
