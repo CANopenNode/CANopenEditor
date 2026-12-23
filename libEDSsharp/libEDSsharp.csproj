@@ -16,6 +16,7 @@
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
     <NeutralLanguage></NeutralLanguage>
+    <TargetFrameworks>net10.0</TargetFrameworks>
   </PropertyGroup>
 
   <Target Name="AssignInformationalVersion">
@@ -45,10 +46,10 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="System.CodeDom" Version="10.0.10" Condition="'$(TargetFramework)' == 'net8.0'" />
-    <PackageReference Include="Google.Protobuf" Version="3.35.1" />
-    <PackageReference Include="Google.Protobuf.Tools" Version="3.35.1" />
-	<PackageReference Include="AutoMapper" Version="16.2.0" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.10" />
+    <PackageReference Include="Google.Protobuf" Version="3.37.1" />
+    <PackageReference Include="Google.Protobuf.Tools" Version="3.37.1" />
+	<PackageReference Include="AutoMapper" Version="17.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>

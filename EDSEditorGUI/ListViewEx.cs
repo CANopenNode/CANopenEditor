@@ -13,6 +13,7 @@ using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
+using System.ComponentModel;
 #endregion
 
 namespace CustomListView
@@ -65,6 +66,7 @@ namespace CustomListView
         /// automatically, if not present.
         /// </summary>
         private bool addSubItem = false;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool AddSubItem
         {
             set
@@ -79,6 +81,7 @@ namespace CustomListView
         /// is changed
         /// </summary>
         private bool hideComboAfterSelChange = false;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool HideComboAfterSelChange
         {
             set

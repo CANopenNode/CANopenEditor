@@ -1157,7 +1157,7 @@
             Helper functions to convert integral values into hexadecimal string
             </summary>
         </member>
-        <member name="M:libEDSsharp.extensions.ToHexString(System.Byte)">
+        <member name="M:libEDSsharp.Extensions.ToHexString(System.Byte)">
             <summary>
             returns a string containing the value as hexadecimal
             </summary>
