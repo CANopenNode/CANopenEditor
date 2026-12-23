@@ -444,11 +444,16 @@
             </summary>
             <returns>List of the different exporters the class supports</returns>
         </member>
-        <member name="M:libEDSsharp.EDSsharp.VerifyPDOMapping">
+        <member name="M:libEDSsharp.EDSsharp.VerifyCompoundSubIndexZero">
             <summary>
-            Verify PDO mapping parameters in Object Dictionary. Every mapped OD entry must exist and mapping must be allowed
+            Identify missing or suspicious record/array count entries without changing device addresses.
             </summary>
             <returns>List of error strings, empty if no errors found.</returns>
+        </member>
+        <member name="M:libEDSsharp.EDSsharp.VerifyPDOMapping">
+            <summary>
+            Verify that every PDO mapped entry exists and permits mapping.
+            </summary>
         </member>
         <member name="M:libEDSsharp.EDSsharp.ConvertToUInt16(System.Byte[])">
             <summary>
@@ -1565,6 +1570,9 @@
             </summary>
             <param name="warning">string to report</param>
             <param name="c">type of warning (filter usage)</param>
+        </member>
+        <member name="T:libEDSsharp.XddLoader">
+            <summary>Loads either supported XDD schema without speculative deserialization.</summary>
         </member>
         <member name="P:CanOpenProject_1_1.Version">
             <summary>
@@ -6494,6 +6502,14 @@
         <member name="P:LibCanOpen.CanOpen_DeviceInfo.ProductName">
             <summary>
             Product name.
+            </summary>
+        </member>
+        <member name="F:LibCanOpen.CanOpen_DeviceInfo.OrderCodeFieldNumber">
+            <summary>Field number for the "orderCode" field.</summary>
+        </member>
+        <member name="P:LibCanOpen.CanOpen_DeviceInfo.OrderCode">
+            <summary>
+            Optional order code; older readers ignore this additive field.
             </summary>
         </member>
         <member name="F:LibCanOpen.CanOpen_DeviceInfo.BaudRate10FieldNumber">

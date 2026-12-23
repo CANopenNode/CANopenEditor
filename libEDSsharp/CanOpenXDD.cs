@@ -81,14 +81,9 @@ namespace libEDSsharp
             try
             {
                 XmlSerializer serializer = new XmlSerializer(typeof(OpenEDSProject));
-<<<<<<< HEAD
-                StreamReader reader = new StreamReader(file);
-                OpenEDSProject oep = (OpenEDSProject)serializer.Deserialize(reader);
 
-                foreach (ISO15745ProfileContainer cont in oep.ISO15745ProfileContainer)
-=======
                 using (StreamReader reader = new StreamReader(file))
->>>>>>> origin/origin_main_net10
+
                 {
                     OpenEDSProject oep = (OpenEDSProject)serializer.Deserialize(reader);
 
@@ -1152,13 +1147,8 @@ namespace libEDSsharp
                                 if (subobj.denotation != null)
                                     subentry.denotation = subobj.denotation;
 
-<<<<<<< HEAD
-                                if (subobj.objFlags != null)
-                                    subentry.ObjFlags = subobj.objFlags[0];
-=======
                                 if(subobj.objFlags!=null)
                                     subentry.ObjFlags = EDSsharp.DecodeObjFlags(subobj.objFlags);
->>>>>>> origin/origin_main_net10
 
 
                                 subentry.uniqueID = subobj.uniqueIDRef;

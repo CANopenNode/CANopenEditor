@@ -111,11 +111,8 @@ namespace Tests
             od.subobjects.Add(0x01, new ODentry("LINE1", 0x01, DataType.UNSIGNED32, "0x01", EDSsharp.AccessType.ro, PDOMappingType.optional));
 
             string test = write_od_line(od);
-<<<<<<< HEAD
-            if (test != "{0x1011, 0x7F, 0x06,  0, (void*)&CO_OD_RAM.testArray[0]}," + Environment.NewLine)
-=======
+
             if(test != "{0x1011, 0x7F, 0x86,  4, (void*)&CO_OD_RAM.testArray[0]}," + Environment.NewLine)
->>>>>>> origin/origin_main_net10
                 throw (new Exception("TestArrayNoEntries() failed"));
 
 

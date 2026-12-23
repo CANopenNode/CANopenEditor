@@ -129,14 +129,8 @@ namespace libEDSsharp
             try
             {
                 XmlSerializer serializer = new XmlSerializer(typeof(CanOpenProject_1_1));
-<<<<<<< HEAD
-                StreamReader reader = new StreamReader(file);
-                CanOpenProject_1_1 oep = (CanOpenProject_1_1)serializer.Deserialize(reader);
 
-                foreach (ISO15745ProfileContainer cont in oep.ISO15745ProfileContainer)
-=======
                 using (StreamReader reader = new StreamReader(file))
->>>>>>> origin/origin_main_net10
                 {
                     CanOpenProject_1_1 oep = (CanOpenProject_1_1)serializer.Deserialize(reader);
 
@@ -1294,13 +1288,10 @@ namespace libEDSsharp
                         eds.di.VendorName = body_device.DeviceIdentity.vendorName.Value ?? "";
                     if (body_device.DeviceIdentity.vendorID != null)
                         eds.di.VendorNumber = body_device.DeviceIdentity.vendorID.Value ?? "";
-<<<<<<< HEAD
-                    if (body_device.DeviceIdentity.specificationRevision != null)
-                        uint.TryParse(body_device.DeviceIdentity.specificationRevision.Value , out eds.di.RevisionNumber) ;
-=======
+
                     if (body_device.DeviceIdentity.orderNumber != null && body_device.DeviceIdentity.orderNumber.Length > 0)
                         eds.di.OrderCode = body_device.DeviceIdentity.orderNumber[0].Value ?? "";
->>>>>>> origin/origin_main_net10
+
                     if (body_device.DeviceIdentity.productName != null)
                         eds.di.ProductName = body_device.DeviceIdentity.productName.Value ?? "";
                     if (body_device.DeviceIdentity.productID != null)

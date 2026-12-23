@@ -248,81 +248,15 @@ namespace libEDSsharp
             // struct as well as its field name; indices may interleave RAM/ROM.
             foreach (var group in eds.ods.Values.Where(od => !od.prop.CO_disabled).GroupBy(ArrayGroupKey))
             {
-<<<<<<< HEAD
-                ODentry od = kvp.Value;
-                if (od.prop.CO_disabled == true)
-                    continue;
 
-                string name = make_cname(od.parameter_name, od);
-                if (au.ContainsKey(name))
-=======
                 ODentry first = group.First();
                 au[group.Key] = group.Count();
                 if (first.Nosubindexes != 0 && (group.Count() > 1 || IsSpecialArray(first.Index)))
->>>>>>> origin/origin_main_net10
+
                 {
                     openings.Add(first.Index);
                     closings.Add(group.Last().Index);
                 }
-<<<<<<< HEAD
-                else
-                {
-                    au[name] = 1;
-                }
-            }
-
-
-            //Handle special arrays
-
-            specialarraysearch(0x1301, 0x1340);
-            specialarraysearch(0x1381, 0x13C0);
-
-
-            //SDO Client parameters
-            specialarraysearch(0x1200, 0x127F);
-            //SDO Server Parameters
-            specialarraysearch(0x1280, 0x12FF);
-
-            //PDO Mappings and configs
-            specialarraysearch(0x1400, 0x15FF);
-            specialarraysearch(0x1600, 0x17FF);
-            specialarraysearch(0x1800, 0x19FF);
-            specialarraysearch(0x1A00, 0x1BFF);
-
-            //now find opening and closing points for these arrays
-            foreach (KeyValuePair<string, int> kvp in au)
-            {
-                if (kvp.Value > 1)
-                {
-                    string targetname = kvp.Key;
-                    UInt16 lowest = 0xffff;
-                    UInt16 highest = 0x0000;
-                    foreach (KeyValuePair<UInt16, ODentry> kvp2 in eds.ods)
-                    {
-
-                        string name = make_cname(kvp2.Value.parameter_name, kvp2.Value);
-                        if (name == targetname)
-                        {
-                            if (kvp2.Key > highest)
-                                highest = kvp2.Key;
-
-                            if (kvp2.Key < lowest)
-                                lowest = kvp2.Key;
-                        }
-
-                    }
-
-                    if (!openings.Contains(lowest))
-                    {
-                        openings.Add(lowest);
-                        closings.Add(highest);
-                        Console.WriteLine(string.Format("New array detected start 0x{0:X4} end 0x{1:X4}", lowest, highest));
-                    }
-
-                }
-
-=======
->>>>>>> origin/origin_main_net10
             }
 
             //Find maximum no entries in a mapping config to define an appropriate array
@@ -337,11 +271,9 @@ namespace libEDSsharp
                 {
                     byte maxcount = checked((byte)eds.ods[x].subobjects.Keys.Max());
 
-<<<<<<< HEAD
-                    if (maxcount > maxRXmappingsize)
-=======
+
                     if(maxRXmappingsOD == null || maxcount > maxRXmappingsize)
->>>>>>> origin/origin_main_net10
+
                     {
                         maxRXmappingsize = maxcount;
                         maxRXmappingsOD = eds.ods[x];
@@ -488,23 +420,15 @@ namespace libEDSsharp
                         break;
                 }
 
-<<<<<<< HEAD
-                string name = make_cname(od.parameter_name, od);
-                if (au[name] > 1)
-=======
+
                 string name = make_cname(od.parameter_name,od);
                 if (au[ArrayGroupKey(od)] > 1)
->>>>>>> origin/origin_main_net10
+
                 {
                     if (!declaredArrays.Add(ArrayGroupKey(od)))
                         return "";
-<<<<<<< HEAD
 
-                    lastname = name;
-                    sb.AppendLine($"/*{od.Index:X4}      */ {objecttypewords,-15} {make_cname(od.parameter_name, od)}[{au[name]}];");
-=======
                     sb.AppendLine($"/*{od.Index:X4}      */ {objecttypewords,-15} {make_cname(od.parameter_name,od)}[{au[ArrayGroupKey(od)]}];");
->>>>>>> origin/origin_main_net10
                 }
                 else
                 {
@@ -531,12 +455,7 @@ namespace libEDSsharp
                             int maxlength = 0;
                             foreach (ODentry sub in od.subobjects.Values)
                             {
-<<<<<<< HEAD
-                                if (sub.Lengthofstring > maxlength)
-                                    maxlength = sub.Lengthofstring;
-=======
                                 maxlength = Math.Max(maxlength, StringCapacity(sub));
->>>>>>> origin/origin_main_net10
                             }
 
                             if (maxlength == 0)
@@ -1129,9 +1048,7 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
             byte flags = getflags(od);
 
             int datasize = od.objecttype == ObjectType.RECORD ? 0 : (int)Math.Ceiling((double)od.Sizeofdatatype() / (double)8.0);
-<<<<<<< HEAD
 
-=======
             if (od.objecttype == ObjectType.VAR && (od.datatype == DataType.VISIBLE_STRING
                 || od.datatype == DataType.OCTET_STRING || od.datatype == DataType.UNICODE_STRING))
             {
@@ -1150,7 +1067,6 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
                 datasize = Math.Max(1, datasize);
             }
   
->>>>>>> origin/origin_main_net10
             string array = "";
 
             //only needed for array objects
@@ -1435,23 +1351,7 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
 
 
                     case DataType.OCTET_STRING:
-<<<<<<< HEAD
-                        {
-                            string[] bits = defaultvalue.Split(' ');
-                            string octet = "{";
-                            foreach (string s in bits)
-                            {
-                                octet += formatvaluewithdatatype(s, DataType.UNSIGNED8);
 
-                                if (!object.ReferenceEquals(s, bits.Last()))
-                                {
-                                    octet += ", ";
-                                }
-                            }
-                            octet += "}";
-                            return octet;
-                        }
-=======
                     {
                         string hex = Regex.Replace(defaultvalue, @"\s", "");
                         if (hex.Length % 2 != 0 || !Regex.IsMatch(hex, @"\A[0-9a-fA-F]*\z"))
@@ -1462,7 +1362,6 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
                             .Select(index => "0x" + hex.Substring(index * 2, 2).ToUpperInvariant());
                         return "{" + string.Join(", ", bytes) + "}";
                     }
->>>>>>> origin/origin_main_net10
 
                     case DataType.INTEGER8:
                         return String.Format("0x{0:X1}", Convert.ToSByte(defaultvalue, nobase));
@@ -1503,10 +1402,6 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
         /// <param name="name">base name that will be used to make a variable name</param>
         /// <param name="entry">the OD entry for the variable</param>
         /// <returns></returns>
-<<<<<<< HEAD
-        protected string make_cname(string name, ODentry entry)
-        {
-=======
        protected string make_cname(string name,ODentry entry)
        {
             string exported;
@@ -1514,7 +1409,6 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
             {
                 return exported;
             }
->>>>>>> origin/origin_main_net10
             if (name == null)
                 return null;
 
@@ -1557,9 +1451,7 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
                 output = output.ToLowerInvariant(); //single character
 
 
-<<<<<<< HEAD
-            UInt32 key = (UInt32)((entry.Index << 8) + entry.Subindex);
-=======
+
             if (entry.parent != null && entry.Subindex == 0 && entry.Index >= 0x1400 && entry.Index < 0x1C00)
             {
                 return (entry.Index >= 0x1600 && entry.Index < 0x1800) || entry.Index >= 0x1A00
@@ -1567,7 +1459,7 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
             }
 
             UInt32 key = (UInt32)((entry.Index << 8) + entry.Subindex );
->>>>>>> origin/origin_main_net10
+
 
             if ((entry.Index >= 0x1200) && (entry.Index < 0x1280))
                 key = (UInt32)((0x1200 << 8) + entry.Subindex);
@@ -1627,33 +1519,15 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
 
                 returndata.AppendLine($"/*0x{od.Index:X4}*/ const CO_OD_entryRecord_t OD_record{od.Index:X4}[{count}] = {{");
 
-<<<<<<< HEAD
-                string arrayaccess = "";
 
-                if (arrayspecial(od.Index, true) || arrayopen)
-                {
-                    arrayaccess = string.Format("[{0}]", arrayindex);
-                    arrayindex++;
-                    arrayopen = true;
-                }
-=======
                 string arrayaccess = RecordArrayAccess(od);
->>>>>>> origin/origin_main_net10
 
                 foreach (KeyValuePair<UInt16, ODentry> kvpsub in od.subobjects)
                 {
                     returndata.Append(export_one_record_type(kvpsub.Value, arrayaccess));
                 }
 
-<<<<<<< HEAD
-                if (arrayspecial(od.Index, false))
-                {
-                    arrayindex = 0;
-                    arrayopen = false;
-                }
 
-=======
->>>>>>> origin/origin_main_net10
                 returndata.AppendLine($"}};{Environment.NewLine}");
             }
 
@@ -1676,11 +1550,7 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
 
             string cname = make_cname(sub.parent.parameter_name, sub.parent);
 
-<<<<<<< HEAD
-            string subcname = make_cname(sub.parameter_name, sub);
-=======
             string subcname = RecordMemberName(sub);
->>>>>>> origin/origin_main_net10
             int datasize = (int)Math.Ceiling((double)sub.Sizeofdatatype() / (double)8.0);
             if (sub.datatype == DataType.VISIBLE_STRING || sub.datatype == DataType.OCTET_STRING
                 || sub.datatype == DataType.UNICODE_STRING)
@@ -1891,48 +1761,10 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
                 int ordinal = 0;
                 foreach (ODentry od in group)
                 {
-<<<<<<< HEAD
-                    sb.AppendLine($"/*{od.Index:X4}*/ {formatvaluewithdatatype(od.defaultvalue, od.datatype, true)},");
-                }
-                else
-                {
-                    if (arrayspecial(od.Index, true))
-                    {
-                        sb.AppendFormat("/*{0:X4}*/ {{{{", od.Index);
-                    }
-                    else
-                    {
-                        sb.AppendFormat("/*{0:X4}*/ {{", od.Index);
-                    }
-
-                    foreach (KeyValuePair<UInt16, ODentry> kvp2 in od.subobjects)
-                    {
-                        ODentry sub = kvp2.Value;
-
-                        DataType dt = sub.datatype;
-
-                        if ((od.objecttype == ObjectType.ARRAY) && kvp2.Key == 0)
-                            continue;
-
-                        sb.Append(formatvaluewithdatatype(sub.defaultvalue, dt, true));
-
-                        if (od.subobjects.Keys.Last() != kvp2.Key)
-                            sb.Append(", ");
-                    }
-
-                    if (arrayspecial(od.Index, false))
-                    {
-                        sb.AppendLine("}},");
-                    }
-                    else
-                    {
-                        sb.AppendLine("},");
-=======
                     if (od.Nosubindexes == 0)
                     {
                         result.AppendLine($"/*{od.Index:X4}*/ {formatvaluewithdatatype(od.defaultvalue, od.datatype, true)},");
                         continue;
->>>>>>> origin/origin_main_net10
                     }
                     result.AppendFormat("/*{0:X4}*/ {1}", od.Index, aggregate && ordinal == 0 ? "{{" : "{");
                     var values = od.subobjects.Where(pair => od.objecttype != ObjectType.ARRAY || pair.Key != 0)

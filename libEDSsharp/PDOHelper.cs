@@ -415,12 +415,9 @@ namespace libEDSsharp
         /// </summary>
         public void buildmappingsfromlists(bool isCANopenNode_V4)
         {
-<<<<<<< HEAD
-            for (ushort x = 0x1400; x < 0x1c00; x++)
-=======
+
             var requestedIndices = new HashSet<ushort>();
             foreach (PDOSlot slot in pdoslots)
->>>>>>> origin/origin_main_net10
             {
                 foreach (ushort index in new[] { slot.ConfigurationIndex, slot.MappingIndex })
                 {
@@ -538,14 +535,10 @@ namespace libEDSsharp
                     }
                 }
 
-<<<<<<< HEAD
-                eds.ods.Add(slot.ConfigurationIndex, config);
-=======
                 config = PreserveMetadata(slot.ConfigurationTemplate, config);
                 eds.ods[slot.ConfigurationIndex] = config;
                 slot.ConfigurationTemplate = config;
                 managedIndices.Add(slot.ConfigurationIndex);
->>>>>>> origin/origin_main_net10
 
                 ODentry mapping = new ODentry();
                 mapping.Index = slot.MappingIndex;
@@ -588,16 +581,12 @@ namespace libEDSsharp
                     sub.accesstype = EDSsharp.AccessType.rw;
                     mapping.addsubobject(mappingcount, sub);
                 }
-<<<<<<< HEAD
-                eds.ods.Add(slot.MappingIndex, mapping);
 
-=======
                 mapping = PreserveMetadata(slot.MappingTemplate, mapping);
                 eds.ods[slot.MappingIndex] = mapping;
                 slot.MappingTemplate = mapping;
                 managedIndices.Add(slot.MappingIndex);
                
->>>>>>> origin/origin_main_net10
             }
         }
 
@@ -727,11 +716,8 @@ namespace libEDSsharp
                     }
                 }
 
-<<<<<<< HEAD
-                if (found == false)
-=======
+
                 if(found==false && !eds.ods.ContainsKey(index) && !eds.ods.ContainsKey((ushort)(index + 0x200)))
->>>>>>> origin/origin_main_net10
                 {
                     return index;
                 }
