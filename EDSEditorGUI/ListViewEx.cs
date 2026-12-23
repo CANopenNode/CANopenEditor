@@ -66,6 +66,7 @@ namespace CustomListView
         /// automatically, if not present.
         /// </summary>
         private bool addSubItem = false;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool AddSubItem
         {
             set
@@ -80,6 +81,7 @@ namespace CustomListView
         /// is changed
         /// </summary>
         private bool hideComboAfterSelChange = false;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool HideComboAfterSelChange
         {
             set

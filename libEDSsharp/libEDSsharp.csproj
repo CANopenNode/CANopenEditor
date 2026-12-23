@@ -3,7 +3,7 @@
     <!-- Match the platforms exposed by the consuming Windows solutions. -->
     <Platforms>AnyCPU;x64</Platforms>
     <!-- Keep both restore graphs available when consuming solutions switch runtime. -->
-    <TargetFrameworks>net481;net8.0</TargetFrameworks>
+    <TargetFrameworks>net481;net10.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(BuildNet8)' == 'true'">net8.0;net481</TargetFrameworks>
     <!-- Optional compatibility target for existing .NET Framework 4.8 consumers. -->
     <TargetFrameworks Condition="'$(BuildNet48)' == 'true'">net48</TargetFrameworks>
@@ -22,7 +22,7 @@
     <NeutralLanguage></NeutralLanguage>
   </PropertyGroup>
 
-  <Target Name="AssignInformationalVersion" >
+  <Target Name="AssignInformationalVersion">
     <Exec Command="git describe --tags --long --dirty" ConsoleToMSBuild="true">
       <Output TaskParameter="ConsoleOutput" PropertyName="gitInfo" />
     </Exec>
@@ -51,7 +51,7 @@
     <PackageReference Include="System.CodeDom" Version="8.0.0" Condition="'$(TargetFramework)' == 'net8.0'" />
     <PackageReference Include="Google.Protobuf" Version="3.27.2" />
     <PackageReference Include="Google.Protobuf.Tools" Version="3.27.2" />
-    <PackageReference Include="AutoMapper" Version="16.2.0" />
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.10" />
   </ItemGroup>
 

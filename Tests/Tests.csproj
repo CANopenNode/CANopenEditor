@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- Match the platforms exposed by the consuming Windows solutions. -->
     <Platforms>AnyCPU;x64</Platforms>
@@ -9,6 +9,7 @@
     <TargetFrameworks Condition="'$(TargetFrameworks)' == ''">net481;net8.0</TargetFrameworks>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TargetFrameworks>net10.0</TargetFrameworks>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\libEDSsharp\libEDSsharp.csproj" />
@@ -20,8 +21,7 @@
     </PropertyGroup>
     <ItemGroup>
       <!-- Do not overwrite the current ProjectReference with a stale CLI copy. -->
-      <EDSSharpFiles Include="..\EDSSharp\bin\$(_CliPlatformDirectory)$(Configuration)\$(TargetFramework)\*"
-                     Exclude="..\EDSSharp\bin\$(_CliPlatformDirectory)$(Configuration)\$(TargetFramework)\libEDSsharp.*" />
+      <EDSSharpFiles Include="..\EDSSharp\bin\$(_CliPlatformDirectory)$(Configuration)\$(TargetFramework)\*" Exclude="..\EDSSharp\bin\$(_CliPlatformDirectory)$(Configuration)\$(TargetFramework)\libEDSsharp.*" />
     </ItemGroup>
     <Copy SourceFiles="@(EDSSharpFiles)" DestinationFolder="$(OutDir)" />
   </Target>
@@ -31,17 +31,11 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
-    <PackageReference Include="xunit" Version="2.7.0" />
-    <PackageReference Include="xunit.analyzers" Version="1.11.0" />
-    <PackageReference Include="xunit.assert" Version="2.7.0" />
-    <PackageReference Include="xunit.runner.console" Version="2.7.0">
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.7">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 </Project>
