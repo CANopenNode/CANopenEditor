@@ -1,4 +1,5 @@
 *.bak
+<<<<<<< HEAD
 *.exe
 /Backup
 /packages/
@@ -11,3 +12,11 @@
 *.pdb
 bin/
 obj/
+=======
+
+# SDK output and local regression build artifacts.
+/EDSSharp/bin/
+/Tests/generated-code-build/
+**/.vs/
+/libEDSsharp/docs/
+>>>>>>> origin/origin_main_net10

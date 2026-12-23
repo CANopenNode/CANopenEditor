@@ -45,7 +45,7 @@
     <StackPanel x:Key="NewIndexDialog">
       <TextBlock Text="Index (hex):"/>
       <!-- Need to be fixed to accept only hex -->
-      <TextBox Watermark="1000" x:Name="index"/>
+      <TextBox PlaceholderText="1000" x:Name="index"/>
       <TextBlock Text="Name:" />
       <TextBox Text="" x:Name="name"/>
       <TextBlock Text="Object Type:" />
