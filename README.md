@@ -215,27 +215,6 @@ Contributors
 		</tr>
 		<tr>
             <td align="center">
-                <a href="https://github.com/wilkinsw">
-                    <img src="https://avatars.githubusercontent.com/u/10655771?v=4" width="100;" alt="wilkinsw"/>
-                    <br />
-                    <sub><b>wilkinsw</b></sub>
-                </a>
-            </td>
-            <td align="center">
-                <a href="https://github.com/pettaa123">
-                    <img src="https://avatars.githubusercontent.com/u/31046837?v=4" width="100;" alt="pettaa123"/>
-                    <br />
-                    <sub><b>pettaa123</b></sub>
-                </a>
-            </td>
-            <td align="center">
-                <a href="https://github.com/henrikbrixandersen">
-                    <img src="https://avatars.githubusercontent.com/u/1076226?v=4" width="100;" alt="henrikbrixandersen"/>
-                    <br />
-                    <sub><b>henrikbrixandersen</b></sub>
-                </a>
-            </td>
-            <td align="center">
                 <a href="https://github.com/ckhardin">
                     <img src="https://avatars.githubusercontent.com/u/1160137?v=4" width="100;" alt="ckhardin"/>
                     <br />
@@ -247,6 +226,27 @@ Contributors
                     <img src="https://avatars.githubusercontent.com/u/1665817?v=4" width="100;" alt="Regelink"/>
                     <br />
                     <sub><b>Regelink</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/henrikbrixandersen">
+                    <img src="https://avatars.githubusercontent.com/u/1076226?v=4" width="100;" alt="henrikbrixandersen"/>
+                    <br />
+                    <sub><b>henrikbrixandersen</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/pettaa123">
+                    <img src="https://avatars.githubusercontent.com/u/31046837?v=4" width="100;" alt="pettaa123"/>
+                    <br />
+                    <sub><b>pettaa123</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/wilkinsw">
+                    <img src="https://avatars.githubusercontent.com/u/10655771?v=4" width="100;" alt="wilkinsw"/>
+                    <br />
+                    <sub><b>wilkinsw</b></sub>
                 </a>
             </td>
             <td align="center">
